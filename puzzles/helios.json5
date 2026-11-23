@@ -1,0 +1,18 @@
+{
+  id: 'helios',
+  answers: [
+    'helios',
+    'helio',
+    'ilios',
+    'illios',
+  ],
+  hints: [
+    'Jineteaba un **carruaje** con partida en el **este** y fin en el **oeste**',
+    'Se dice que **todo lo ve**',
+    'Encarnación del **sol**',
+    'De un **brillo** incandescente, coronado con una **aureola**',
+    'El actual modelo astronómico que describe nuestro sistema **lo tiene a él en su centro**',
+  ],
+  description: 'En la mitología griega **Helios** (o más bien **Ilios**; en griego, *Ἥλῖος*) es la encarnación **del sol**. Según el autor puede ser un titán, un dios, o un aspecto de **Apolo**. No obstante, se reconoce a Helios como el sol mismo, según la tradición el amancer se produce cuando parte desde el oeste en un carro tirado por **toros solares** que conduce hacia el **océano**, cuando finalmente cae la noche.',
+  difficulty: 3,
+}

@@ -1,0 +1,15 @@
+{
+  id: 'siren',
+  answers: [
+    'sirena',
+  ],
+  hints: [
+    'De una voz **tan dulce**',
+    'Una de ellas se llama **Ariel**',
+    'Residentes del **océano**',
+    '**Odiseo** se cruza con varias de ellas durante su **regreso a Ítaca**',
+    'En su representación más popular la **mitad inferior** de su cuerpo tiene **forma de pescado**',
+  ],
+  description: 'Las **sirenas** son criaturas mitológicas femeninas con torso de mujer y una parte inferior con forma de **pájaro** según la tradición antigua, y actualmente con forma de **pescado**. En la **Odisea** se detalla su habilidad para el canto: aquellos marineros que oían su voz se lanzaban al mar perdidos sin darse cuenta de que iban directo a su muerte. El astuto Odiseo pide a sus tripulantes que lo aten al mástil para oir su voz, pero les indica al resto que se usen tapones de cera para pasar sin ser afectaos por la voz de las sirenas.',
+  difficulty: 2,
+}

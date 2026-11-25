@@ -1,0 +1,17 @@
+{
+  id: 'daphne',
+  answers: [
+    'dafne',
+    'daphne',
+    'dafni',
+  ],
+  hints: [
+    'En medio del conflicto de dos **dioses de la arquería**',
+    'Una ninfa, madre del **laurel**',
+    'Probablemente la víctima más célebre de las **infatuaciones de Apolo**',
+    'Sus dedos parecen **ramas de un árbol**',
+    'Un personaje de **Scooby-Doo** comparte su nombre',
+  ],
+  description: 'En la mitología griega **Dafne** (en griego, *Δάφνη*) era una ninfa de las montañas, protagonista de una historia de (des)amor con **Apolo**. El dios del sol se burlaba de las habilidades de **Eros** como arquero, y en respuesta el dios del amor clavó una flecha dorada en Apolo, y una flecha de plomo en Dafne. Como consecuencia, Apolo la perseguía perdidamente enamorado, pero ella huyó aterrada. Incapaz de huir, rogó a su padre que la ayude, quien la transformó en un **árbol de laurel**',
+  difficulty: 5,
+}

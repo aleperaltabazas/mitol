@@ -1,0 +1,17 @@
+{
+  id: 'yggdrasil',
+  answers: [
+    'yggdrasil',
+    'yggdrasill',
+    'igdrasil',
+  ],
+  hints: [
+    'Un **árbol sagrado**',
+    'De la mitología **nórdica**',
+    'Es el **centro del universo**',
+    'Tiene **nueve ramas**',
+    'Es el **árbol** de la **vida**',
+  ],
+  description: 'En la mitología nórdica el **Yggdrasil** era el árbol de la vida del cual desprendían nueve ramas, una representando cada uno de los reinos. Según la leyenda **Heimdall** es el encargado de protegerlo de los ataques de **Nidhogg**, un monstruoso dragón originario del **Niflheim**.',
+  difficulty: 5,
+}

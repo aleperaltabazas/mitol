@@ -1,0 +1,16 @@
+{
+  id: 'minos',
+  answers: [
+    'minos',
+    'rey minos',
+  ],
+  hints: [
+    'Intentó engañar al gran **Poseidón** y como consecuencia engendró un **terrible monstruo**',
+    'El gran arquitecto **Dédalo** trabajó para él',
+    'Legendario rey de **Creta**',
+    'Dueño de un **gran toro**',
+    'El **minotauro** es «su» toro',
+  ],
+  description: 'El **rey Minos** (en griego, *Μίνως*) fue un célebre rey de la isla de **Creta** reconocido por la tradición de entregar siete jóvenes varones y mujeres al **Minotauro**. Según la leyenda, prometió a Poseidón que sacrificaría lo primero que saliera del mar si se convertía en legítimo rey. De ahí salió un toro tan hermoso que faltó a su promesa y lo preservó en su rebaño. Furioso, el dios de los mares hizo que la reina Pasífae se enamorase de dicho toro y de esa unión nació la bestia mitad hombre, mitad animal.',
+  difficulty: 3,
+}

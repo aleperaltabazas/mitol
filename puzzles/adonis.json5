@@ -1,0 +1,15 @@
+{
+  id: 'adonis',
+  answers: [
+    'adonis',
+  ],
+  hints: [
+    'Uno de los **muchachos** más **hermosos** que haya existido',
+    'Sincretizado con **Tammus** de las religiones **mesopotámicas**',
+    'Las diosas del **amor** y del **inframundo** se pelearon por este hombre',
+    'Su nombre se usa para describir a «jóvenes apuestos», pero también puede interpretárselos como **vanidosos**',
+    'La **dismorfia corporal** también se la conoce como «su» complejo',
+  ],
+  description: 'En la mitología griega **Adonis** era considerado el ideal de la belleza masculina. Hijo de **Esmirna** transformada en el árbol de Mirra creció siendo un muchacho de una belleza reconocida por **Afrodita**. Esta le confió al pequeño a **Perséfone**, pero al verlo no quiso devolverlo.',
+  difficulty: 3,
+}

@@ -1,0 +1,15 @@
+{
+  id: 'menelaus',
+  answers: [
+    'menelao',
+  ],
+  hints: [
+    'Legendario rey de **Esparta**',
+    'Ejecutó un **pacto** por el cual varios **jefes de estado** tuvieron que apoyarlo en **caso de guerra**',
+    'Líder de las **tropas aqueas** durante la **guerra de Troya**',
+    'Hermano del **terrible Agamenón',
+    'Casado con la **bellísima Helena**',
+  ],
+  description: 'En la mitología griega **Menelao** (en griego, *Μενέλαος*) se convirtió en el rey de Esparta tras casarse con **Helena**. Tras ser raptada por **Paris y Piritoo** cuando apenas una niña, el rey **Tindáreo**, padre de la muchacha, estableció un juramento entre los pretendientes de su hermosa hija que deberían respetar la decisión de su esposo, así como brindar apoyo si fuese necesario.',
+  difficulty: 4,
+}

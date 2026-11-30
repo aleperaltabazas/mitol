@@ -1,0 +1,15 @@
+{
+  id: 'penelope',
+  answers: [
+    'penelope',
+  ],
+  hints: [
+    'Probablemente la **peor tejedora** de la antigüedad',
+    'Hija del **rey Icario** de Esparta',
+    'Por **veinte** largos años se bancó una **joda insoportable** en su casa',
+    'Legítima reina de **Ítaca**',
+    'Una de las mujeres más **pretendidas** de la antigüedad',
+  ],
+  description: 'En la mitología griega **Penélope** (en griego, *Πηνελόπη*) era la reina de Ítaca y esposa de **Odiseo**. Cuando su marido se fue a Troya por la guerra, los nobles de la isla intentaron aprovechar el vacío de poder que habría dejado. Pero muy astuta era Penélope que prometió elegir a uno de los pretendientes cuando terminara su telar; pieza que todas las noches destejía para reiniciar el progreso.',
+  difficulty: 3,
+}

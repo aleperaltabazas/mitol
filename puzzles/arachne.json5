@@ -1,15 +1,16 @@
 {
   id: 'arachne',
   answers: [
-    '',
+    'aracne',
+    'arachne',
   ],
   hints: [
-    '',
-    '',
-    '',
-    '',
-    '',
+    'La segunda **mejor tejedora** de la antigüedad',
+    'Una de las tantas en jactarse de ser **mejor que los dioses**',
+    'Compitió con **Atenea** en una contienda de **artesanía manual**',
+    'Su obra maestra es un tapiz mostrando los **pecados de los dioses**',
+    'De su **metamorfosis** nace la primera **araña**',
   ],
-  description: '',
+  description: 'En la mitología griega **Aracne** (en griego, *ἀράχνη*) era una talentosa tejedora que se jactó de ser mejor que **Atenea** en la manualidad. Ofendida, la diosa de la sabiduría entra en competencia con la mortal y tras ser humillada Aracne decide suicidarse. Sintiendo piedad por la artesana, Atenea la convierte en una **araña**, un ser que dedica su vida a tejer.',
   difficulty: 3,
 }

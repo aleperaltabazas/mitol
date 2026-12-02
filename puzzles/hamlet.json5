@@ -1,0 +1,15 @@
+{
+  id: 'hamlet',
+  answers: [
+    'hamlet',
+  ],
+  hints: [
+    'Visitado una noche por el **fantasma de su padre**',
+    'Una película de *Disney* de 1994 es una **reimaginación de su historia**',
+    'Príncipe de **Dinamarca**',
+    'Su imagen más reconocida lo supone **sosteniendo una calavera**',
+    '«...esa es la cuestión»',
+  ],
+  description: 'El **príncipe Hamlet** de Dinamarca es un personaje de **William Shakespear** de la obra homónima. Hijo del anterior rey Hamlet, su tío **Claudio** orquestó el asesinato del legítimo rey para tomar su lugar. Una noche, el fantasma de su padre lo visita para contarle la verdad de su muerte y le ordena que lo vengue.',
+  difficulty: 3,
+}

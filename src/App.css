@@ -1,4 +1,5 @@
 .header {
+  position: relative;
   text-align: center;
   padding-top: 32px;
 }
@@ -71,14 +72,6 @@
   height: auto;
 }
 
-.subtitle {
-  font-family: var(--serif);
-  font-style: italic;
-  color: var(--ink-soft);
-  text-align: center;
-  margin: 20px 0 0;
-}
-
 .meta {
   font-family: var(--display);
   font-size: 13px;
@@ -86,30 +79,6 @@
   color: var(--ink-soft);
   text-align: center;
   margin: 8px 0 0;
-}
-
-.past-puzzle-banner {
-  font-family: var(--display);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--ink-soft);
-  text-align: center;
-  margin: 16px 0 0;
-}
-
-.past-puzzle-banner-link {
-  border: none;
-  background: none;
-  padding: 0;
-  color: var(--terracotta);
-  font: inherit;
-  letter-spacing: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.past-puzzle-banner-link:hover {
-  color: var(--terracotta-dark);
 }
 
 .empty-state {

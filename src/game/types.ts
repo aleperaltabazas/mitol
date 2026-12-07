@@ -1,5 +1,12 @@
 export type Difficulty = 1 | 2 | 3 | 4 | 5
 
+export interface PuzzleHelp {
+  image: string
+  crop: { x: number; y: number; w: number; h: number }
+  caption?: string
+  credit: string
+}
+
 export interface Puzzle {
   id: string
   answers: [string, ...string[]]
@@ -7,11 +14,12 @@ export interface Puzzle {
   description: string
   difficulty: Difficulty
   imageUrl?: string
+  helps?: PuzzleHelp[]
 }
 
 export type GameMode = 'progressive' | 'unlimited'
 
-export type GuessOutcome = 'correct' | 'wrong' | 'skip'
+export type GuessOutcome = 'correct' | 'wrong' | 'skip' | 'help'
 
 export type GameStatus = 'playing' | 'won' | 'lost' | 'gaveup'
 

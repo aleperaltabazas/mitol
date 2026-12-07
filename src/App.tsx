@@ -4,7 +4,6 @@ import { getGameMode } from './config/mode'
 import { Game } from './components/Game'
 import { LaurelSprig } from './components/LaurelSprig'
 import { Pediment } from './components/Pediment'
-import { PastPuzzleBanner } from './components/PastPuzzleBanner'
 import { Column } from './components/Column'
 import { PuzzlePicker } from './components/PuzzlePicker'
 import { Staircase } from './components/Staircase'
@@ -34,7 +33,6 @@ function Header({ isoDate, difficulty, todayISO, selectedIsoDate, mode, onSelect
         </div>
         <Staircase className="temple-staircase" />
       </div>
-      <p className="subtitle">Adiviná la figura mitológica según las pistas</p>
       {isoDate && difficulty && (
         <p className="meta">
           {formatLongDate(isoDate)} | Dificultad: {difficultyLabel(difficulty)}
@@ -100,9 +98,6 @@ function App() {
         mode={mode}
         onSelectDate={handleSelectDate}
       />
-      {isoDate && isoDate !== todayISO && (
-        <PastPuzzleBanner isoDate={isoDate} onBackToToday={() => handleSelectDate(undefined)} />
-      )}
       <Game key={puzzle.id} puzzle={puzzle} mode={mode} puzzleNumber={puzzleNumber ?? 0} />
     </main>
   )

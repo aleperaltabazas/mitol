@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Puzzle } from '../types'
-import { init, guess, skip } from './progressive'
+import { init, guess, skip, help } from './progressive'
 
 const puzzle: Puzzle = {
   id: 'atenea',
@@ -65,5 +65,60 @@ describe('progressive mode', () => {
     let state = init(multiAnswerPuzzle)
     state = guess(state, multiAnswerPuzzle, 'susano')
     expect(state.status).toBe('won')
+  })
+})
+
+describe('progressive mode: image help', () => {
+  const helpPuzzle: Puzzle = {
+    ...puzzle,
+    helps: [
+      {
+        image: 'atenea-1.jpg',
+        crop: { x: 10, y: 10, w: 50, h: 50 },
+        caption: 'Esculpida en mármol, siglo II.',
+        credit: 'Wikimedia Commons, dominio público',
+      },
+      {
+        image: 'atenea-2.jpg',
+        crop: { x: 0, y: 0, w: 100, h: 100 },
+        caption: 'Vaso ático de figuras negras.',
+        credit: 'Wikimedia Commons, dominio público',
+      },
+    ],
+  }
+
+  it('asking for help costs an attempt and records "help"', () => {
+    const state = help(init(helpPuzzle), helpPuzzle)
+    expect(state.status).toBe('playing')
+    expect(state.outcomes).toEqual(['help'])
+    expect(state.guesses).toEqual([''])
+  })
+
+  it('each help request consumes one attempt and reveals the next image', () => {
+    let state = init(helpPuzzle)
+    state = help(state, helpPuzzle)
+    state = help(state, helpPuzzle)
+    expect(state.outcomes).toEqual(['help', 'help'])
+  })
+
+  it('ignores a help request once every image has been used', () => {
+    let state = init(helpPuzzle)
+    state = help(state, helpPuzzle)
+    state = help(state, helpPuzzle)
+    const before = state
+    state = help(state, helpPuzzle)
+    expect(state).toEqual(before)
+  })
+
+  it('ignores a help request when the puzzle has no helps', () => {
+    const state = init(puzzle)
+    expect(help(state, puzzle)).toEqual(state)
+  })
+
+  it('loses when help consumes the fifth attempt', () => {
+    let state = init(helpPuzzle)
+    for (let i = 0; i < 4; i++) state = guess(state, helpPuzzle, 'zeus')
+    state = help(state, helpPuzzle)
+    expect(state.status).toBe('lost')
   })
 })

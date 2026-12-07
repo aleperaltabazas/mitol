@@ -44,8 +44,27 @@ export function PuzzlePicker({ todayISO, selectedIsoDate, mode, onSelect }: Puzz
 
   return (
     <>
-      <button type="button" className="puzzle-picker-trigger" onClick={() => setOpen(true)}>
-        Días anteriores
+      <button
+        type="button"
+        className="puzzle-picker-trigger"
+        aria-label="Días anteriores"
+        title="Días anteriores"
+        onClick={() => setOpen(true)}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3.5" y="5" width="17" height="15.5" rx="1.5" />
+          <path d="M3.5 10h17M8 3v4M16 3v4" />
+        </svg>
       </button>
       {open && (
         <div className="modal-overlay" role="dialog" aria-modal="true">
@@ -59,7 +78,9 @@ export function PuzzlePicker({ todayISO, selectedIsoDate, mode, onSelect }: Puzz
                   data-active={selectedIsoDate === todayISO}
                   onClick={() => handleSelect(undefined)}
                 >
-                  <span className="puzzle-picker-date">Hoy</span>
+                  <span className="puzzle-picker-date">
+                    {selectedIsoDate === todayISO ? 'Hoy' : 'Volver a hoy'}
+                  </span>
                   {todaysPuzzle && (
                     <PreviewText preview={entryPreview(todaysPuzzle, mode)} />
                   )}

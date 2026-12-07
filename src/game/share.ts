@@ -4,6 +4,7 @@ const OUTCOME_EMOJI: Record<GuessOutcome, string> = {
   correct: '✅',
   wrong: '❌',
   skip: '⬜',
+  help: '🖼️',
 }
 
 export function progressiveShareText(

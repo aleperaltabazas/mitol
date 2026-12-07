@@ -55,3 +55,17 @@ describe('unlimitedShareText', () => {
     expect(text).toContain('5/5 🟨🟨🟨🟨🟨🏳️')
   })
 })
+
+describe('progressiveShareText with help', () => {
+  it('marks attempts spent on an image help with 🖼️', () => {
+    const state: ProgressiveState = {
+      puzzleId: 'atenea',
+      mode: 'progressive',
+      status: 'won',
+      outcomes: ['help', 'wrong', 'correct'],
+      guesses: ['', 'zeus', 'atenea'],
+    }
+    const text = progressiveShareText(state, 5, 'Nací completamente armada.', URL)
+    expect(text).toBe('Mitol #5: "Nací completamente armada."\n3/5 🖼️❌✅\nhttps://mitol.app')
+  })
+})

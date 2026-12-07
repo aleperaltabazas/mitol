@@ -45,6 +45,12 @@ body {
   padding: 0 20px 64px;
 }
 
+@media (min-width: 900px) {
+  #root {
+    max-width: 960px;
+  }
+}
+
 h1,
 h2,
 h3 {
@@ -64,4 +70,16 @@ button {
 
 input {
   font-family: var(--serif);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

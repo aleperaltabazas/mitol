@@ -23,6 +23,23 @@ describe('Game', () => {
     expect(screen.queryByText('h2')).not.toBeInTheDocument()
   })
 
+  it('titles the hints section "Pistas"', () => {
+    render(<Game puzzle={puzzle} mode="progressive" puzzleNumber={1} />)
+    expect(screen.getByRole('heading', { name: /pistas/i })).toBeInTheDocument()
+  })
+
+  it('progressive mode: shows the attempts left and spends one per outcome', () => {
+    render(<Game puzzle={puzzle} mode="progressive" puzzleNumber={1} />)
+    expect(screen.getByText('5 intentos restantes')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /saltear/i }))
+    expect(screen.getByText('4 intentos restantes')).toBeInTheDocument()
+  })
+
+  it('unlimited mode: shows no attempts counter', () => {
+    render(<Game puzzle={puzzle} mode="unlimited" puzzleNumber={1} />)
+    expect(screen.queryByText(/intentos? restantes?/i)).not.toBeInTheDocument()
+  })
+
   it('shows the skip button in progressive mode and reveal-hint in unlimited mode', () => {
     const { rerender } = render(<Game puzzle={puzzle} mode="progressive" puzzleNumber={1} />)
     expect(screen.getByRole('button', { name: /saltear/i })).toBeInTheDocument()
@@ -66,5 +83,66 @@ describe('Game', () => {
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(screen.getByText('Atenea', { selector: 'strong' })).toBeInTheDocument()
+  })
+
+  describe('image help', () => {
+    const helpPuzzle: Puzzle = {
+      ...puzzle,
+      helps: [
+        {
+          image: 'https://example.org/a.jpg',
+          crop: { x: 0, y: 0, w: 100, h: 100 },
+          caption: 'Esculpida en mármol.',
+          credit: 'Wikimedia Commons',
+        },
+        {
+          image: 'https://example.org/b.jpg',
+          crop: { x: 0, y: 0, w: 100, h: 100 },
+          caption: 'Vaso ático.',
+          credit: 'Wikimedia Commons',
+        },
+      ],
+    }
+
+    it('requesting an image opens a modal with it, consumes an attempt and reveals the next hint', () => {
+      render(<Game puzzle={helpPuzzle} mode="progressive" puzzleNumber={1} />)
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+
+      fireEvent.click(screen.getByRole('button', { name: /ver una imagen/i }))
+
+      expect(screen.getByRole('dialog')).toBeInTheDocument()
+      expect(screen.getByRole('img')).toHaveAttribute('src', 'https://example.org/a.jpg')
+      expect(screen.getByText('Esculpida en mármol.')).toBeInTheDocument()
+      expect(screen.getByText('h2')).toBeInTheDocument()
+    })
+
+    it('after closing, the bar lets the player view the images again without spending attempts', () => {
+      render(<Game puzzle={helpPuzzle} mode="progressive" puzzleNumber={1} />)
+      fireEvent.click(screen.getByRole('button', { name: /ver una imagen/i }))
+      fireEvent.click(screen.getByRole('button', { name: /cerrar/i }))
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+
+      fireEvent.click(screen.getByRole('button', { name: /ver imágenes/i }))
+      expect(screen.getByRole('img')).toHaveAttribute('src', 'https://example.org/a.jpg')
+      expect(screen.queryByText('h3')).not.toBeInTheDocument()
+    })
+
+    it('can request the next image from inside the modal', () => {
+      render(<Game puzzle={helpPuzzle} mode="progressive" puzzleNumber={1} />)
+      fireEvent.click(screen.getByRole('button', { name: /ver una imagen/i }))
+      fireEvent.click(screen.getByRole('button', { name: /mostrar otra/i }))
+      expect(screen.getByRole('img')).toHaveAttribute('src', 'https://example.org/b.jpg')
+      expect(screen.queryByRole('button', { name: /mostrar otra/i })).not.toBeInTheDocument()
+    })
+
+    it('shows no help bar when the puzzle has no helps', () => {
+      render(<Game puzzle={puzzle} mode="progressive" puzzleNumber={1} />)
+      expect(screen.queryByRole('button', { name: /ver una imagen/i })).not.toBeInTheDocument()
+    })
+
+    it('does not offer help in unlimited mode', () => {
+      render(<Game puzzle={helpPuzzle} mode="unlimited" puzzleNumber={1} />)
+      expect(screen.queryByRole('button', { name: /ver una imagen/i })).not.toBeInTheDocument()
+    })
   })
 })

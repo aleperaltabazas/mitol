@@ -5,15 +5,19 @@ interface GuessHistoryProps {
   guesses: readonly string[]
 }
 
+function isRealGuess(outcome: GuessOutcome): boolean {
+  return outcome !== 'skip' && outcome !== 'help'
+}
+
 export function GuessHistory({ outcomes, guesses }: GuessHistoryProps) {
-  const attempts = outcomes.filter((outcome) => outcome !== 'skip')
+  const attempts = outcomes.filter(isRealGuess)
   if (attempts.length === 0) {
     return null
   }
   return (
     <ul className="guess-history">
       {outcomes.map((outcome, index) =>
-        outcome === 'skip' ? null : (
+        !isRealGuess(outcome) ? null : (
           <li key={index} data-outcome={outcome}>
             {guesses[index]}
           </li>

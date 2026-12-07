@@ -58,6 +58,32 @@ describe('PuzzlePicker', () => {
     expect(screen.getByText('10 de julio de 2026')).toBeInTheDocument()
   })
 
+  it('is an icon-only trigger with an accessible name', () => {
+    render(
+      <PuzzlePicker todayISO="2026-07-12" selectedIsoDate="2026-07-12" mode="progressive" onSelect={() => {}} />,
+    )
+    const trigger = screen.getByRole('button', { name: /días anteriores/i })
+    expect(trigger.textContent).toBe('')
+    expect(trigger.querySelector('svg')).not.toBeNull()
+  })
+
+  it('labels the today entry "Hoy" when today is selected and "Volver a hoy" otherwise', () => {
+    const { rerender } = render(
+      <PuzzlePicker todayISO="2026-07-12" selectedIsoDate="2026-07-12" mode="progressive" onSelect={() => {}} />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: /días anteriores/i }))
+    expect(screen.getByText('Hoy')).toBeInTheDocument()
+    expect(screen.queryByText('Volver a hoy')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /cerrar/i }))
+
+    rerender(
+      <PuzzlePicker todayISO="2026-07-12" selectedIsoDate="2026-07-11" mode="progressive" onSelect={() => {}} />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: /días anteriores/i }))
+    expect(screen.getByText('Volver a hoy')).toBeInTheDocument()
+    expect(screen.queryByText('Hoy')).not.toBeInTheDocument()
+  })
+
   it('calls onSelect with the chosen date and closes the modal', () => {
     const onSelect = vi.fn()
     render(
@@ -75,7 +101,7 @@ describe('PuzzlePicker', () => {
       <PuzzlePicker todayISO="2026-07-12" selectedIsoDate="2026-07-11" mode="progressive" onSelect={onSelect} />,
     )
     fireEvent.click(screen.getByRole('button', { name: /días anteriores/i }))
-    fireEvent.click(screen.getByText('Hoy'))
+    fireEvent.click(screen.getByText('Volver a hoy'))
     expect(onSelect).toHaveBeenCalledWith(undefined)
   })
 

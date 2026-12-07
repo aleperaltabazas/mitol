@@ -35,3 +35,11 @@ export function guess(state: ProgressiveState, puzzle: Puzzle, rawGuess: string)
 export function skip(state: ProgressiveState, _puzzle: Puzzle): ProgressiveState {
   return applyOutcome(state, 'skip', '')
 }
+
+export function help(state: ProgressiveState, puzzle: Puzzle): ProgressiveState {
+  const used = state.outcomes.filter((outcome) => outcome === 'help').length
+  if (used >= (puzzle.helps?.length ?? 0)) {
+    return state
+  }
+  return applyOutcome(state, 'help', '')
+}

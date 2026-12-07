@@ -6,6 +6,7 @@ export interface ProgressiveEngine {
   init(puzzle: Puzzle): ProgressiveState
   guess(state: ProgressiveState, puzzle: Puzzle, rawGuess: string): ProgressiveState
   skip(state: ProgressiveState, puzzle: Puzzle): ProgressiveState
+  help(state: ProgressiveState, puzzle: Puzzle): ProgressiveState
 }
 
 export interface UnlimitedEngine {

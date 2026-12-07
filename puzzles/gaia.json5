@@ -1,0 +1,37 @@
+{
+  id: 'gaia',
+  answers: [
+    'gea',
+    'gaia',
+    'gaea',
+  ],
+  hints: [
+    'Concibió **sola** a su esposo, a las **montañas** y al **mar**',
+    'Ayudó a su hijo **Crono** a derrocar a su esposo con una **hoz**',
+    'Madre de los **titanes**, los **cíclopes** y los **gigantes**',
+    'En *Los héroes del Olimpo*, de Rick Riordan, es la **villana** que despierta de un largo sueño',
+    'Personificación de la **Tierra**, da nombre a la hipótesis de que el planeta es un **organismo vivo**',
+  ],
+  description: '**Gea** (en griego, *Γαῖα*, también escrita **Gaia**) es la personificación de la **Tierra** y una de las deidades primordiales de la cosmogonía griega. Según Hesíodo, surgió del **Caos** y, sin necesidad de pareja, engendró a **Urano** (el cielo), a las montañas y a **Ponto** (el mar).\n\nUnida a Urano, fue madre de los **Titanes**, los **Cíclopes** y los **Hecatónquiros**. Cuando Urano, temeroso de sus hijos, los encerró en las profundidades de su vientre, Gea fabricó una **hoz** y convenció a **Crono** de castrar a su padre para tomar el poder. De la sangre que cayó sobre ella nacieron las **Erinias** y los **Gigantes**, y con **Tártaro** engendró al monstruo **Tifón**.\n\nEn el siglo XX, el científico James Lovelock bautizó con su nombre la **hipótesis Gaia**, que concibe a la Tierra como un sistema autorregulado, casi un organismo vivo.',
+  difficulty: 3,
+  helps: [
+    {
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Feuerbach_Gaea.jpg?width=800",
+      crop: { x: 0, y: 0, w: 100, h: 62 },
+      caption: "Detalle de *Gea*, de Anselm Feuerbach (1875).",
+      credit: "Wikimedia Commons, dominio público",
+    },
+    {
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/The_Mutilation_of_Uranus_by_Saturn.jpg?width=800",
+      crop: { x: 0, y: 0, w: 100, h: 100 },
+      caption: "*La mutilación de Urano por Saturno*, de Giorgio Vasari (c. 1555).",
+      credit: "Wikimedia Commons, dominio público",
+    },
+    {
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Aion_mosaic_Glyptothek_Munich_W504.jpg?width=800",
+      crop: { x: 25, y: 42, w: 75, h: 58 },
+      caption: "Mosaico romano de Aión y Tellus, la Gea romana.",
+      credit: "Wikimedia Commons, dominio público",
+    },
+  ],
+}

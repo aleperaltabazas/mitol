@@ -17,3 +17,8 @@
   (c. 1780–85), linked directly from
   [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Henry_Fuseli_rendering_of_Hamlet_and_his_father%27s_Ghost.JPG),
   public domain.
+- `puzzles/eris.json5`, `puzzles/gaia.json5`, `puzzles/pan.json5` (`helps`) — images linked directly from
+  Wikimedia Commons, all public domain, cropped at runtime: Rubens, *The Judgement of Paris*; Jacob Jordaens,
+  *The Golden Apple of Discord*; NASA/ESA/A. Schaller, artist's view of Eris and Dysnomia; Anselm Feuerbach, *Gaea*;
+  Giorgio Vasari, *The Mutilation of Uranus by Saturn*; Roman floor mosaic of Aion and Tellus (Glyptothek, Munich);
+  Arnold Böcklin, *Pan in the Reeds*; François Boucher, *Pan and Syrinx*; Edward Burne-Jones, *Pan and Psyche*.

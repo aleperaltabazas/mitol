@@ -1,0 +1,35 @@
+{
+  id: 'pan',
+  answers: [
+    'pan',
+  ],
+  hints: [
+    'Según **Plutarco**, un marinero oyó una voz anunciar que **él había muerto**',
+    'Persiguió a la ninfa **Siringa**, que se convirtió en **caña** para escapar',
+    'Mitad **hombre**, mitad **cabra**: dios de los **pastores** y de la **Arcadia**',
+    '**Grover**, el sátiro de *Percy Jackson*, dedica su vida a **encontrarlo**',
+    'De su nombre deriva la palabra **pánico**',
+  ],
+  description: '**Pan** (en griego, *Πάν*) es el dios de los pastores, los rebaños y la naturaleza salvaje en la mitología griega. Hijo de **Hermes** y de una ninfa, nació con cuernos, barba y patas de cabra, y su propia madre lo abandonó por su aspecto. **Hermes** lo llevó al Olimpo, donde divirtió a todos los dioses (los antiguos asociaban su nombre con *pan*, "todo").\n\nVivía en la **Arcadia**, de donde se lo reconocía por su carácter juguetón y por perseguir ninfas. En una de esas persecuciones, la ninfa **Siringa** escapó transformándose en una caña; Pan, desconsolado, cortó varias y las unió con cera para fabricar la *siringa*, o *flauta de Pan*. Se decía que su grito repentino en las montañas infundía un terror irracional en quienes lo oían, de donde proviene la palabra **pánico**.\n\nPlutarco cuenta que, bajo el reinado de Tiberio, un marinero oyó una voz desde la costa que anunciaba: «el gran Pan ha muerto».',
+  difficulty: 3,
+  helps: [
+    {
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%B6cklin_-_Pan_im_Schilf%2C_1858%2C_WAF_67%2C_Neue_Pinakothek_M%C3%BCnchen.jpg?width=800",
+      crop: { x: 25, y: 18, w: 55, h: 50 },
+      caption: "Detalle de *Pan en el juncal*, de Arnold Böcklin (1858).",
+      credit: "Wikimedia Commons, dominio público",
+    },
+    {
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Fran%C3%A7ois_Boucher_-_Pan_and_Syrinx%2C_1759.jpg?width=800",
+      crop: { x: 8, y: 20, w: 52, h: 52 },
+      caption: "Detalle de *Pan y Siringa*, de François Boucher (1759).",
+      credit: "Wikimedia Commons, dominio público",
+    },
+    {
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Edward_Burne-Jones_Pan_and_Psyche.jpg?width=800",
+      crop: { x: 30, y: 0, w: 70, h: 70 },
+      caption: "Detalle de *Pan y Psique*, de Edward Burne-Jones (c. 1874).",
+      credit: "Wikimedia Commons, dominio público",
+    },
+  ],
+}

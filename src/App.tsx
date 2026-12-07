@@ -5,6 +5,7 @@ import { Game } from './components/Game'
 import { LaurelSprig } from './components/LaurelSprig'
 import { Pediment } from './components/Pediment'
 import { Column } from './components/Column'
+import { HowToPlay } from './components/HowToPlay'
 import { PuzzlePicker } from './components/PuzzlePicker'
 import { Staircase } from './components/Staircase'
 import { difficultyLabel } from './game/difficulty'
@@ -24,6 +25,7 @@ interface HeaderProps {
 function Header({ isoDate, difficulty, todayISO, selectedIsoDate, mode, onSelectDate }: HeaderProps) {
   return (
     <header className="header">
+      <HowToPlay />
       <div className="temple">
         <Pediment className="temple-pediment" />
         <div className="temple-columns">

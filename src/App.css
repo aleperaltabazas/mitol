@@ -81,6 +81,72 @@
   margin: 8px 0 0;
 }
 
+.header-icon-button {
+  position: absolute;
+  top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.header-icon-button--left {
+  left: 0;
+}
+
+.header-icon-button--right {
+  right: 0;
+}
+
+.header-icon-button:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.modal.how-to-play-modal {
+  max-width: 520px;
+  padding: 28px;
+  text-align: left;
+}
+
+.how-to-play-modal h2 {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.how-to-play-intro {
+  margin: 0 0 16px;
+  text-align: center;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+
+.how-to-play-list {
+  margin: 0 0 24px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.how-to-play-modal .modal-close {
+  display: block;
+  margin: 0 auto;
+}
+
 .empty-state {
   text-align: center;
   color: var(--ink-soft);

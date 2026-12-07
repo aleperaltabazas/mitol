@@ -46,7 +46,7 @@ export function PuzzlePicker({ todayISO, selectedIsoDate, mode, onSelect }: Puzz
     <>
       <button
         type="button"
-        className="puzzle-picker-trigger"
+        className="header-icon-button header-icon-button--right"
         aria-label="Días anteriores"
         title="Días anteriores"
         onClick={() => setOpen(true)}

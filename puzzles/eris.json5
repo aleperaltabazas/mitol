@@ -28,13 +28,13 @@
     {
       image: "https://upload.wikimedia.org/wikipedia/commons/d/d7/Eris%2C_con_la_manzana_dorada_en_fuente._Ubicada_en_el_Caesar_Palace%2C_Nevada%2C_Estados_Unidos.jpg?utm_source=es.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
       crop: {
-        x: 284,
-        y: 54,
-        w: 379,
-        h: 398,
+        x: 50.07,
+        y: 4.71,
+        w: 9.33,
+        h: 6.9,
       },
       caption: "Sosteniendo su elemento más famoso",
-      credit: "*Caesar Palace*, Nevada, Estados Unidos",
+      credit: "Caesar Palace, Nevada, Estados Unidos",
     },
   ],
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './Game.css'
 import { getEngine } from '../game/modes/engine'
 import { progressiveShareText, unlimitedShareText } from '../game/share'
@@ -6,7 +6,7 @@ import { loadGameState, saveGameState } from '../game/storage'
 import type { GameMode, GameState, Puzzle } from '../game/types'
 import { AttemptsLeft } from './AttemptsLeft'
 import { GuessHistory } from './GuessHistory'
-import { GuessInput } from './GuessInput'
+import { FRAME_LOCK_MS, GuessInput, type GuessFeedback } from './GuessInput'
 import { HelpBar } from './HelpBar'
 import { HelpModal } from './HelpModal'
 import { HintList } from './HintList'
@@ -14,6 +14,10 @@ import { ResultModal } from './ResultModal'
 import { ShareResult } from './ShareResult'
 
 const MAX_ATTEMPTS = 5
+// The marble forms and stays frozen (FRAME_LOCK_MS), then breaks or turns gold (FRAME_BREAK_MS).
+// Keep FRAME_BREAK_MS in sync with --break in Game.css
+const FRAME_BREAK_MS = 350
+export const RESULT_DELAY_MS = FRAME_LOCK_MS + FRAME_BREAK_MS
 
 interface GameProps {
   puzzle: Puzzle
@@ -42,21 +46,40 @@ export function Game({ puzzle, mode, puzzleNumber }: GameProps) {
   const [state, setState] = useState<GameState>(() => initState(puzzle, mode))
   const [modalOpen, setModalOpen] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
+  const [feedback, setFeedback] = useState<GuessFeedback>()
+  const [resultPending, setResultPending] = useState(false)
+  const resultTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
-  function applyState(next: GameState) {
+  useEffect(() => () => clearTimeout(resultTimer.current), [])
+
+  function applyState(next: GameState, { delayResult = false } = {}) {
     if (state.status === 'playing' && next.status !== 'playing') {
-      setModalOpen(true)
+      if (delayResult) {
+        setResultPending(true)
+        resultTimer.current = setTimeout(() => {
+          setResultPending(false)
+          setModalOpen(true)
+        }, RESULT_DELAY_MS)
+      } else {
+        setModalOpen(true)
+      }
     }
     setState(next)
     saveGameState(next)
   }
 
+  function showFeedback(next: GameState) {
+    const kind = next.status === 'won' ? 'correct' : 'wrong'
+    setFeedback((previous) => ({ kind, id: (previous?.id ?? 0) + 1 }))
+  }
+
   function handleGuess(rawGuess: string) {
-    if (state.mode === 'progressive') {
-      applyState(getEngine('progressive').guess(state, puzzle, rawGuess))
-    } else {
-      applyState(getEngine('unlimited').guess(state, puzzle, rawGuess))
-    }
+    const next =
+      state.mode === 'progressive'
+        ? getEngine('progressive').guess(state, puzzle, rawGuess)
+        : getEngine('unlimited').guess(state, puzzle, rawGuess)
+    showFeedback(next)
+    applyState(next, { delayResult: true })
   }
 
   function handleSkip() {
@@ -85,7 +108,7 @@ export function Game({ puzzle, mode, puzzleNumber }: GameProps) {
     }
   }
 
-  const gameOver = state.status !== 'playing'
+  const gameOver = state.status !== 'playing' && !resultPending
   const helps = puzzle.helps ?? []
   const helpsUsed =
     state.mode === 'progressive' ? state.outcomes.filter((o) => o === 'help').length : 0
@@ -114,6 +137,7 @@ export function Game({ puzzle, mode, puzzleNumber }: GameProps) {
               onRevealHint={handleRevealHint}
               onGiveUp={handleGiveUp}
               hintsExhausted={state.mode === 'unlimited' && state.revealedHints >= 5}
+              feedback={feedback}
             />
           )}
           {state.mode === 'progressive' && (

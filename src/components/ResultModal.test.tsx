@@ -62,4 +62,25 @@ describe('ResultModal', () => {
     fireEvent.click(screen.getByRole('button', { name: /cerrar/i }))
     expect(onClose).toHaveBeenCalled()
   })
+
+  it('celebrates a win with falling leaves and the answer inside a laurel wreath', () => {
+    const { container } = render(
+      <ResultModal shareText="x" answer="Atenea" description="d" status="won" onClose={() => {}} />,
+    )
+    expect(container.querySelector('.leaf-rain')).not.toBeNull()
+    expect(container.querySelector('.wreath .wreath-answer')).toHaveTextContent('Atenea')
+    expect(screen.queryByText(/la respuesta era/i)).not.toBeInTheDocument()
+  })
+
+  it('does not celebrate a loss or a give-up, and still states the answer', () => {
+    const { container, rerender } = render(
+      <ResultModal shareText="x" answer="Atenea" description="d" status="lost" onClose={() => {}} />,
+    )
+    expect(container.querySelector('.leaf-rain')).toBeNull()
+    expect(container.querySelector('.wreath')).toBeNull()
+    expect(screen.getByText(/la respuesta era/i)).toBeInTheDocument()
+
+    rerender(<ResultModal shareText="x" answer="Atenea" description="d" status="gaveup" onClose={() => {}} />)
+    expect(container.querySelector('.leaf-rain')).toBeNull()
+  })
 })

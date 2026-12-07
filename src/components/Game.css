@@ -188,8 +188,13 @@
   justify-content: center;
 }
 
-.guess-form input[type='text'] {
+.guess-frame {
+  position: relative;
   flex: 1 1 200px;
+}
+
+.guess-form input[type='text'] {
+  width: 100%;
   padding: 10px 14px;
   font-size: 18px;
   background: transparent;
@@ -466,4 +471,442 @@
   display: block;
   font-style: normal;
   opacity: 0.6;
+}
+
+/* "Turn to stone": the whole guess box becomes a marble block with the text carved in it, then it breaks
+   (wrong) or has its letters gilded under a sweep of light (correct). --form / --solid must match FRAME_FORM_MS / FRAME_SOLID_MS in GuessInput.tsx */
+.guess-frame[data-stoning='true'] input::placeholder {
+  color: transparent;
+}
+
+.frame-art {
+  --form: 400ms;
+  --solid: 1000ms;
+  --break: 350ms;
+  --marble-base:
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.9), transparent 58%),
+    linear-gradient(135deg, #f4f1ea, #d9d4c8);
+  --stone-text:
+    linear-gradient(112deg, transparent 36%, rgba(255, 255, 255, 0.45) 38%, transparent 41%),
+    linear-gradient(120deg, #6f6a5f 0%, #aaa498 28%, #625d52 52%, #b0aa9e 78%, #78736a 100%);
+  --stone-emboss: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9)) drop-shadow(0 -1px 0 rgba(40, 34, 24, 0.45));
+  --gild-emboss: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9)) drop-shadow(0 -1px 0 rgba(80, 55, 5, 0.6))
+    drop-shadow(0 0 5px rgba(201, 162, 74, 0.7));
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.frame-art .marble-block,
+.frame-art .shard,
+.frame-art .glint {
+  position: absolute;
+  inset: -3px -5px;
+  border-radius: 3px;
+}
+
+.frame-art .marble-block {
+  background-image: var(--veins, none), var(--marble-base);
+  background-size: 100% 100%, auto;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    inset 0 -3px 6px rgba(70, 60, 45, 0.15),
+    0 3px 10px var(--shadow);
+  animation: block-form var(--form) ease-out both;
+}
+
+.frame-art[data-kind='wrong'] .marble-block {
+  animation:
+    block-form var(--form) ease-out both,
+    block-vanish 1ms calc(var(--form) + var(--solid)) forwards;
+}
+
+.frame-art .shard {
+  background-image: var(--veins, none), var(--marble-base);
+  background-size: 100% 100%, auto;
+  background-repeat: no-repeat;
+  opacity: 0;
+  filter: drop-shadow(0 0 0.5px var(--error));
+  animation: shard-fly var(--break) ease-in calc(var(--form) + var(--solid)) forwards;
+}
+
+.frame-art .shard-1 {
+  clip-path: polygon(0 0, 34% 0, 40% 45%, 28% 100%, 0 100%);
+  --dx: -18px;
+  --dy: 28px;
+  --rot: -14deg;
+}
+
+.frame-art .shard-2 {
+  clip-path: polygon(34% 0, 70% 0, 62% 55%, 74% 100%, 28% 100%, 40% 45%);
+  --dx: 4px;
+  --dy: 36px;
+  --rot: 6deg;
+}
+
+.frame-art .shard-3 {
+  clip-path: polygon(70% 0, 100% 0, 100% 100%, 74% 100%, 62% 55%);
+  --dx: 20px;
+  --dy: 26px;
+  --rot: 12deg;
+}
+
+.frame-art .glint {
+  overflow: hidden;
+}
+
+/* A band of light that sweeps once across the polished marble */
+.frame-art .glint::before {
+  content: '';
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: -45%;
+  width: 35%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.9) 45%,
+    rgba(255, 236, 170, 0.65) 60%,
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: glint-sweep var(--break) calc(var(--form) + var(--solid)) ease-in-out both;
+}
+
+.stone-text {
+  position: absolute;
+  inset: 0;
+  padding: 10px 14px;
+  font-size: 18px;
+  line-height: normal;
+  white-space: pre;
+}
+
+.stone-letter {
+  position: relative;
+  display: inline-block;
+  color: var(--ink);
+  filter: var(--stone-emboss);
+  animation: letter-ink var(--form) ease-out both;
+}
+
+.stone-letter::before,
+.stone-letter::after {
+  content: attr(data-char);
+  position: absolute;
+  left: 0;
+  top: 0;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.stone-letter::before {
+  background-image: var(--stone-text);
+  opacity: 0;
+  animation: layer-in var(--form) ease-out both;
+}
+
+.stone-letter::after {
+  background-image: linear-gradient(135deg, #e6c568, #a97c20 40%, #d4a940 65%, #8f6a17);
+  opacity: 0;
+}
+
+.stone-text[data-kind='wrong'] .stone-letter {
+  animation:
+    letter-ink var(--form) ease-out both,
+    letter-fall 320ms ease-in calc(var(--form) + var(--solid) + var(--i) * 12ms) forwards;
+}
+
+.stone-text[data-kind='wrong'] .stone-letter::before {
+  animation:
+    layer-in var(--form) ease-out both,
+    layer-out 110ms calc(var(--form) + var(--solid) + var(--i) * 12ms) forwards;
+}
+
+.stone-text[data-kind='correct'] .stone-letter {
+  animation:
+    letter-ink var(--form) ease-out both,
+    letter-gild 220ms calc(var(--form) + var(--solid)) ease-out forwards;
+}
+
+.stone-text[data-kind='correct'] .stone-letter::after {
+  animation: layer-in 220ms calc(var(--form) + var(--solid)) ease-out forwards;
+}
+
+@keyframes block-form {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes block-vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes shard-fly {
+  from {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  to {
+    opacity: 0;
+    translate: var(--dx) var(--dy);
+    rotate: var(--rot);
+  }
+}
+
+@keyframes glint-sweep {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 470% 0;
+  }
+}
+
+@keyframes letter-ink {
+  from {
+    color: var(--ink);
+  }
+  to {
+    color: #5f5a50;
+  }
+}
+
+@keyframes layer-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes layer-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes letter-fall {
+  0% {
+    color: var(--error);
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  100% {
+    color: var(--error);
+    opacity: 0;
+    translate: var(--dx) var(--dy);
+    rotate: var(--rot);
+  }
+}
+
+@keyframes letter-gild {
+  from {
+    filter: var(--stone-emboss);
+  }
+  to {
+    filter: var(--gild-emboss);
+  }
+}
+
+@keyframes art-hide {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame-art .marble-block,
+  .stone-letter,
+  .stone-letter::before,
+  .stone-letter::after,
+  .stone-text[data-kind] .stone-letter,
+  .stone-text[data-kind] .stone-letter::before,
+  .stone-text[data-kind] .stone-letter::after {
+    animation: none;
+  }
+
+  .stone-letter::before {
+    opacity: 1;
+  }
+
+  .frame-art .glint {
+    display: none;
+  }
+
+  .stone-text[data-kind='correct'] .stone-letter::before {
+    opacity: 0;
+  }
+
+  .stone-text[data-kind='correct'] .stone-letter::after {
+    opacity: 1;
+  }
+
+  .frame-art .shard {
+    display: none;
+  }
+
+  .frame-art[data-kind='wrong'] {
+    animation: art-hide 1ms calc(var(--form) + var(--solid)) forwards;
+  }
+}
+
+/* Win celebration: falling laurel leaves and a wreath around the answer */
+.leaf-rain {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 101;
+}
+
+.leaf {
+  position: absolute;
+  top: -40px;
+  aspect-ratio: 2 / 3;
+  fill: var(--success);
+  stroke: none;
+  opacity: 0;
+  animation: leaf-fall linear both;
+}
+
+.leaf[data-tone='gold'] {
+  fill: var(--gold);
+}
+
+.leaf svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.leaf-vein {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 0.8;
+}
+
+@keyframes leaf-fall {
+  0% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: var(--drift) 112vh;
+    rotate: var(--spin);
+  }
+}
+
+.wreath {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin: 0 auto 8px;
+}
+
+.wreath-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wreath-stem {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: stem-draw 0.7s ease-out both;
+}
+
+.wreath-leaf {
+  fill: var(--success);
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: leaf-grow 0.35s ease-out both;
+  animation-delay: calc(0.2s + var(--i) * 70ms);
+}
+
+.wreath-leaf[data-tone='gold'] {
+  fill: var(--gold);
+}
+
+.wreath-answer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 52px;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  animation: answer-in 0.5s 0.9s ease-out both;
+}
+
+.wreath-answer[data-long='true'] {
+  font-size: 16px;
+}
+
+@keyframes stem-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes leaf-grow {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf-rain {
+    display: none;
+  }
+
+  .wreath-stem,
+  .wreath-leaf,
+  .wreath-answer {
+    animation: none;
+  }
 }

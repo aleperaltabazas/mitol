@@ -1,7 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { act, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Puzzle } from '../game/types'
-import { Game } from './Game'
+import { FRAME_LOCK_MS } from './GuessInput'
+import { Game, RESULT_DELAY_MS } from './Game'
 
 const puzzle: Puzzle = {
   id: 'atenea',
@@ -11,10 +12,32 @@ const puzzle: Puzzle = {
   difficulty: 3,
 }
 
+function advanceResultDelay() {
+  act(() => {
+    vi.advanceTimersByTime(RESULT_DELAY_MS)
+  })
+}
+
+function finishFrame() {
+  act(() => {
+    vi.advanceTimersByTime(FRAME_LOCK_MS)
+  })
+}
+
+function submitGuess(value: string) {
+  fireEvent.change(screen.getByRole('textbox'), { target: { value } })
+  fireEvent.click(screen.getByRole('button', { name: /adivinar/i }))
+}
+
 describe('Game', () => {
   beforeEach(() => {
+    vi.useFakeTimers()
     Object.assign(navigator, { clipboard: { writeText: vi.fn().mockResolvedValue(undefined) } })
     localStorage.clear()
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
   })
 
   it('renders hint 1 initially', () => {
@@ -52,6 +75,7 @@ describe('Game', () => {
     render(<Game puzzle={puzzle} mode="progressive" puzzleNumber={1} />)
     fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Atenea' } })
     fireEvent.click(screen.getByRole('button', { name: /adivinar/i }))
+    advanceResultDelay()
 
     expect(screen.getByRole('dialog')).toBeInTheDocument()
     expect(screen.getByText('¡Lo lograste!')).toBeInTheDocument()
@@ -65,7 +89,9 @@ describe('Game', () => {
     for (let i = 0; i < 5; i++) {
       fireEvent.change(screen.getByRole('textbox'), { target: { value: 'zeus' } })
       fireEvent.click(screen.getByRole('button', { name: /adivinar/i }))
+      finishFrame()
     }
+    advanceResultDelay()
 
     expect(screen.getByRole('dialog')).toBeInTheDocument()
     expect(screen.getByText('No lo lograste')).toBeInTheDocument()
@@ -76,6 +102,7 @@ describe('Game', () => {
     render(<Game puzzle={puzzle} mode="progressive" puzzleNumber={1} />)
     fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Atenea' } })
     fireEvent.click(screen.getByRole('button', { name: /adivinar/i }))
+    advanceResultDelay()
 
     expect(screen.getByRole('dialog')).toBeInTheDocument()
 
@@ -83,6 +110,62 @@ describe('Game', () => {
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(screen.getByText('Atenea', { selector: 'strong' })).toBeInTheDocument()
+  })
+
+  describe('guess feedback', () => {
+    it('a wrong guess turns the box to marble and does not open anything', () => {
+      const { container } = render(<Game puzzle={puzzle} mode="progressive" puzzleNumber={1} />)
+      submitGuess('zeus')
+      expect(container.querySelector('.stone-text')).toHaveAttribute('data-kind', 'wrong')
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    })
+
+    it('a correct guess draws the frame first and opens the result only after the delay', () => {
+      const { container } = render(<Game puzzle={puzzle} mode="progressive" puzzleNumber={1} />)
+      submitGuess('Atenea')
+
+      expect(container.querySelector('.stone-text')).toHaveAttribute('data-kind', 'correct')
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+      expect(screen.getByRole('textbox')).toBeInTheDocument()
+
+      advanceResultDelay()
+
+      expect(screen.getByRole('dialog')).toBeInTheDocument()
+      expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+    })
+
+    it('keeps the input on screen while the marble is frozen and opens the result only after it breaks', () => {
+      render(<Game puzzle={puzzle} mode="progressive" puzzleNumber={1} />)
+      submitGuess('Atenea')
+
+      act(() => {
+        vi.advanceTimersByTime(FRAME_LOCK_MS)
+      })
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+      expect(screen.getByRole('textbox')).toBeInTheDocument()
+
+      act(() => {
+        vi.advanceTimersByTime(RESULT_DELAY_MS - FRAME_LOCK_MS)
+      })
+      expect(screen.getByRole('dialog')).toBeInTheDocument()
+    })
+
+    it('losing on the last wrong guess also waits for the delay', () => {
+      render(<Game puzzle={puzzle} mode="progressive" puzzleNumber={1} />)
+      for (let i = 0; i < 5; i++) {
+        submitGuess('zeus')
+        finishFrame()
+      }
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+      advanceResultDelay()
+      expect(screen.getByText('No lo lograste')).toBeInTheDocument()
+    })
+
+    it('skipping does not animate the frame', () => {
+      const { container } = render(<Game puzzle={puzzle} mode="progressive" puzzleNumber={1} />)
+      fireEvent.click(screen.getByRole('button', { name: /saltear/i }))
+      expect(container.querySelector('.stone-text')).toBeNull()
+    })
   })
 
   describe('image help', () => {

@@ -484,12 +484,13 @@
   --solid: 1000ms;
   --break: 350ms;
   --marble-base:
-    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.9), transparent 58%),
-    linear-gradient(135deg, #f4f1ea, #d9d4c8);
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.55), transparent 58%),
+    radial-gradient(circle at top, rgba(184, 146, 63, 0.06), transparent 60%),
+    linear-gradient(135deg, #fdf9f1, #f9f2e3 45%, #f1e6cf);
   --stone-text:
-    linear-gradient(112deg, transparent 36%, rgba(255, 255, 255, 0.45) 38%, transparent 41%),
-    linear-gradient(120deg, #6f6a5f 0%, #aaa498 28%, #625d52 52%, #b0aa9e 78%, #78736a 100%);
-  --stone-emboss: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9)) drop-shadow(0 -1px 0 rgba(40, 34, 24, 0.45));
+    linear-gradient(112deg, transparent 36%, rgba(255, 240, 220, 0.4) 38%, transparent 41%),
+    linear-gradient(120deg, #7a3a1e 0%, #b0603a 28%, #6e3219 52%, #b86a44 78%, #874323 100%);
+  --stone-emboss: drop-shadow(0 1px 0 rgba(255, 250, 238, 0.85)) drop-shadow(0 -1px 0 rgba(70, 28, 10, 0.4));
   --gild-emboss: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9)) drop-shadow(0 -1px 0 rgba(80, 55, 5, 0.6))
     drop-shadow(0 0 5px rgba(201, 162, 74, 0.7));
   position: absolute;
@@ -510,8 +511,8 @@
   background-size: 100% 100%, auto;
   background-repeat: no-repeat;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
-    inset 0 -3px 6px rgba(70, 60, 45, 0.15),
+    inset 0 0 0 1px rgba(255, 250, 238, 0.55),
+    inset 0 -3px 6px rgba(120, 70, 30, 0.14),
     0 3px 10px var(--shadow);
   animation: block-form var(--form) ease-out both;
 }
@@ -680,7 +681,7 @@
     color: var(--ink);
   }
   to {
-    color: #5f5a50;
+    color: #7d3a1f;
   }
 }
 

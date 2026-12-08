@@ -3,6 +3,7 @@ import { helpsErrors } from './validateHelps'
 
 const valid = {
   image: 'https://commons.wikimedia.org/wiki/Special:FilePath/X.jpg?width=800',
+  size: { w: 200, h: 100 },
   crop: { x: 10, y: 20, w: 50, h: 40 },
   caption: 'Óleo de Delacroix.',
   credit: 'Wikimedia Commons, dominio público',
@@ -40,10 +41,26 @@ describe('helpsErrors', () => {
     ])
   })
 
-  it('requires the crop to stay within the image', () => {
-    expect(helpsErrors('p', [{ ...valid, crop: { x: 60, y: 0, w: 50, h: 100 } }])).toEqual([
-      'p: helps[0].crop debe tener x,y >= 0, w,h > 0, x+w <= 100 y y+h <= 100',
+  it('requires the crop, in pixels, to stay within the image size', () => {
+    expect(helpsErrors('p', [{ ...valid, crop: { x: 160, y: 0, w: 50, h: 40 } }])).toEqual([
+      'p: helps[0].crop debe estar dentro de size (x+w <= 200, y+h <= 100)',
     ])
+    expect(helpsErrors('p', [{ ...valid, crop: { x: 0, y: 80, w: 50, h: 40 } }])).toHaveLength(1)
+  })
+
+  it('accepts a full-image crop expressed in pixels', () => {
+    expect(helpsErrors('p', [{ ...valid, crop: { x: 0, y: 0, w: 200, h: 100 } }])).toEqual([])
+  })
+
+  it('requires a positive pixel size for the source image', () => {
+    expect(helpsErrors('p', [{ ...valid, size: undefined }])).toEqual([
+      'p: helps[0].size debe ser { w, h } con enteros positivos',
+    ])
+    expect(helpsErrors('p', [{ ...valid, size: { w: 0, h: 100 } }])).toHaveLength(1)
+  })
+
+  it('requires whole-pixel crop values', () => {
+    expect(helpsErrors('p', [{ ...valid, crop: { x: 1.5, y: 0, w: 50, h: 40 } }])).toHaveLength(1)
   })
 
   it('requires numeric crop values', () => {

@@ -1,28 +1,13 @@
-import { useState } from 'react'
 import type { PuzzleHelp } from '../game/types'
+import { cropStyle } from '../game/cropStyle'
 
 export function HelpImage({ help }: { help: PuzzleHelp }) {
-  const { x, y, w, h } = help.crop
-  const [ratio, setRatio] = useState<string>(`${w} / ${h}`)
+  const { width, left, top, aspectRatio } = cropStyle(help)
 
   return (
     <figure className="help-figure">
-      <div className="help-frame" style={{ aspectRatio: ratio }}>
-        <img
-          src={help.image}
-          alt={help.caption ?? ''}
-          style={{
-            width: `${10000 / w}%`,
-            left: `${(-x * 100) / w}%`,
-            top: `${(-y * 100) / h}%`,
-          }}
-          onLoad={(e) => {
-            const { naturalWidth, naturalHeight } = e.currentTarget
-            if (naturalWidth && naturalHeight) {
-              setRatio(`${w * naturalWidth} / ${h * naturalHeight}`)
-            }
-          }}
-        />
+      <div className="help-frame" style={{ aspectRatio }}>
+        <img src={help.image} alt={help.caption ?? ''} style={{ width, left, top }} />
       </div>
       <figcaption>
         {help.caption}

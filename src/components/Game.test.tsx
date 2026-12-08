@@ -174,12 +174,14 @@ describe('Game', () => {
       helps: [
         {
           image: 'https://example.org/a.jpg',
+          size: { w: 100, h: 100 },
           crop: { x: 0, y: 0, w: 100, h: 100 },
           caption: 'Esculpida en mármol.',
           credit: 'Wikimedia Commons',
         },
         {
           image: 'https://example.org/b.jpg',
+          size: { w: 100, h: 100 },
           crop: { x: 0, y: 0, w: 100, h: 100 },
           caption: 'Vaso ático.',
           credit: 'Wikimedia Commons',

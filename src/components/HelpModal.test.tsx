@@ -6,12 +6,14 @@ import { HelpModal } from './HelpModal'
 const helps: PuzzleHelp[] = [
   {
     image: 'https://example.org/a.jpg',
+    size: { w: 100, h: 100 },
     crop: { x: 0, y: 0, w: 100, h: 100 },
     caption: 'Primera.',
     credit: 'Dominio público A',
   },
   {
     image: 'https://example.org/b.jpg',
+    size: { w: 100, h: 100 },
     crop: { x: 10, y: 20, w: 50, h: 40 },
     caption: 'Segunda.',
     credit: 'Dominio público B',

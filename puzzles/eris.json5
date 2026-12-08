@@ -16,23 +16,15 @@
   helps: [
     {
       image: "https://commons.wikimedia.org/wiki/Special:FilePath/Rubens_-_Judgement_of_Paris.jpg?width=800",
-      crop: {
-        x: 0,
-        y: 0,
-        w: 100,
-        h: 100,
-      },
+      size: { w: 5707, h: 4226 },
+      crop: { x: 0, y: 0, w: 5707, h: 4226 },
       caption: "*El juicio de Paris*",
       credit: "Pedro Pablo Rubens (c. 1639)",
     },
     {
       image: "https://upload.wikimedia.org/wikipedia/commons/d/d7/Eris%2C_con_la_manzana_dorada_en_fuente._Ubicada_en_el_Caesar_Palace%2C_Nevada%2C_Estados_Unidos.jpg?utm_source=es.wikipedia.org&utm_campaign=imageinfo&utm_content=original",
-      crop: {
-        x: 50.07,
-        y: 4.71,
-        w: 9.33,
-        h: 6.9,
-      },
+      size: { w: 3024, h: 4032 },
+      crop: { x: 1514, y: 190, w: 282, h: 278 },
       caption: "Sosteniendo su elemento más famoso",
       credit: "Caesar Palace, Nevada, Estados Unidos",
     },

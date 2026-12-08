@@ -15,23 +15,15 @@
   helps: [
     {
       image: "https://commons.wikimedia.org/wiki/Special:FilePath/Eug%C3%A8ne_Delacroix_-_Hamlet_and_Horatio_in_the_Graveyard_-_WGA6199.jpg?width=800",
-      crop: {
-        x: 15,
-        y: 20,
-        w: 70,
-        h: 50,
-      },
+      size: { w: 809, h: 1078 },
+      crop: { x: 121, y: 216, w: 566, h: 539 },
       caption: "Óleo de Eugène Delacroix, 1839.",
       credit: "Wikimedia Commons, dominio público",
     },
     {
       image: "https://commons.wikimedia.org/wiki/Special:FilePath/Henry_Fuseli_rendering_of_Hamlet_and_his_father%27s_Ghost.JPG?width=800",
-      crop: {
-        x: 0,
-        y: 0,
-        w: 100,
-        h: 100,
-      },
+      size: { w: 2024, h: 1536 },
+      crop: { x: 0, y: 0, w: 2024, h: 1536 },
       caption: "Dibujo de Henry Fuseli, c. 1780–85.",
       credit: "Wikimedia Commons, dominio público",
     },

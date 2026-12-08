@@ -17,19 +17,22 @@
   helps: [
     {
       image: "https://commons.wikimedia.org/wiki/Special:FilePath/Feuerbach_Gaea.jpg?width=800",
-      crop: { x: 0, y: 0, w: 100, h: 62 },
+      size: { w: 797, h: 1400 },
+      crop: { x: 0, y: 0, w: 797, h: 868 },
       caption: "Detalle de *Gea*, de Anselm Feuerbach (1875).",
       credit: "Wikimedia Commons, dominio público",
     },
     {
       image: "https://commons.wikimedia.org/wiki/Special:FilePath/The_Mutilation_of_Uranus_by_Saturn.jpg?width=800",
-      crop: { x: 0, y: 0, w: 100, h: 100 },
+      size: { w: 1122, h: 424 },
+      crop: { x: 0, y: 0, w: 1122, h: 424 },
       caption: "*La mutilación de Urano por Saturno*, de Giorgio Vasari (c. 1555).",
       credit: "Wikimedia Commons, dominio público",
     },
     {
       image: "https://commons.wikimedia.org/wiki/Special:FilePath/Aion_mosaic_Glyptothek_Munich_W504.jpg?width=800",
-      crop: { x: 25, y: 42, w: 75, h: 58 },
+      size: { w: 2120, h: 1938 },
+      crop: { x: 530, y: 814, w: 1590, h: 1124 },
       caption: "Mosaico romano de Aión y Tellus, la Gea romana.",
       credit: "Wikimedia Commons, dominio público",
     },

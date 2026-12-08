@@ -2,14 +2,25 @@ function isNonEmptyString(value: unknown): boolean {
   return typeof value === 'string' && value.trim().length > 0
 }
 
-function isValidCrop(crop: unknown): boolean {
+function isPositiveInt(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value > 0
+}
+
+function isNonNegativeInt(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0
+}
+
+function validSize(size: unknown): size is { w: number; h: number } {
+  if (typeof size !== 'object' || size === null) return false
+  const { w, h } = size as Record<string, unknown>
+  return isPositiveInt(w) && isPositiveInt(h)
+}
+
+function cropFits(crop: unknown, size: { w: number; h: number }): boolean {
   if (typeof crop !== 'object' || crop === null) return false
   const { x, y, w, h } = crop as Record<string, unknown>
-  if (![x, y, w, h].every((value) => typeof value === 'number' && Number.isFinite(value))) {
-    return false
-  }
-  const [cx, cy, cw, ch] = [x, y, w, h] as number[]
-  return cx >= 0 && cy >= 0 && cw > 0 && ch > 0 && cx + cw <= 100 && cy + ch <= 100
+  if (!isNonNegativeInt(x) || !isNonNegativeInt(y) || !isPositiveInt(w) || !isPositiveInt(h)) return false
+  return x + w <= size.w && y + h <= size.h
 }
 
 export function helpsErrors(id: string, helps: unknown): string[] {
@@ -23,12 +34,14 @@ export function helpsErrors(id: string, helps: unknown): string[] {
       errors.push(`${where} debe ser un objeto`)
       return
     }
-    const { image, crop, caption, credit } = help as Record<string, unknown>
+    const { image, size, crop, caption, credit } = help as Record<string, unknown>
     if (typeof image !== 'string' || !image.startsWith('https://')) {
       errors.push(`${where}.image debe ser una URL https`)
     }
-    if (!isValidCrop(crop)) {
-      errors.push(`${where}.crop debe tener x,y >= 0, w,h > 0, x+w <= 100 y y+h <= 100`)
+    if (!validSize(size)) {
+      errors.push(`${where}.size debe ser { w, h } con enteros positivos`)
+    } else if (!cropFits(crop, size)) {
+      errors.push(`${where}.crop debe estar dentro de size (x+w <= ${size.w}, y+h <= ${size.h})`)
     }
     if (caption !== undefined && !isNonEmptyString(caption)) {
       errors.push(`${where}.caption, si está presente, debe ser un string no vacío`)

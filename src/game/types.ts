@@ -2,6 +2,9 @@ export type Difficulty = 1 | 2 | 3 | 4 | 5
 
 export interface PuzzleHelp {
   image: string
+  // Natural pixel size of the source image
+  size: { w: number; h: number }
+  // Visible window, in pixels of `size`: (x, y) is its top-left corner
   crop: { x: number; y: number; w: number; h: number }
   caption?: string
   credit: string

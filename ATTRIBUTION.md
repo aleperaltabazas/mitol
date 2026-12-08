@@ -22,3 +22,6 @@
   *The Golden Apple of Discord*; NASA/ESA/A. Schaller, artist's view of Eris and Dysnomia; Anselm Feuerbach, *Gaea*;
   Giorgio Vasari, *The Mutilation of Uranus by Saturn*; Roman floor mosaic of Aion and Tellus (Glyptothek, Munich);
   Arnold Böcklin, *Pan in the Reeds*; François Boucher, *Pan and Syrinx*; Edward Burne-Jones, *Pan and Psyche*.
+- `puzzles/maria.json5` (`helps`) — images linked directly from Wikimedia Commons, all public domain, cropped at runtime:
+  Fra Angelico, altarpiece detail (Prado); Sandro Botticelli, *Madonna of the Pomegranate* (Uffizi, c. 1487);
+  Bartolomé Esteban Murillo and studio, *The Immaculate Conception* (National Gallery, London, NG3910).

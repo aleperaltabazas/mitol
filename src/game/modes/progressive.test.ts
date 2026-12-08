@@ -74,12 +74,14 @@ describe('progressive mode: image help', () => {
     helps: [
       {
         image: 'atenea-1.jpg',
+        size: { w: 100, h: 100 },
         crop: { x: 10, y: 10, w: 50, h: 50 },
         caption: 'Esculpida en mármol, siglo II.',
         credit: 'Wikimedia Commons, dominio público',
       },
       {
         image: 'atenea-2.jpg',
+        size: { w: 100, h: 100 },
         crop: { x: 0, y: 0, w: 100, h: 100 },
         caption: 'Vaso ático de figuras negras.',
         credit: 'Wikimedia Commons, dominio público',

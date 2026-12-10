@@ -36,9 +36,17 @@ export function skip(state: ProgressiveState, _puzzle: Puzzle): ProgressiveState
   return applyOutcome(state, 'skip', '')
 }
 
+export function revealedHintCount(state: ProgressiveState): number {
+  return Math.min(state.outcomes.length + 1, MAX_OUTCOMES)
+}
+
+export function isHelpUnlocked(state: ProgressiveState, puzzle: Puzzle): boolean {
+  return revealedHintCount(state) >= (puzzle.helpUnlockHint ?? 1)
+}
+
 export function help(state: ProgressiveState, puzzle: Puzzle): ProgressiveState {
   const used = state.outcomes.filter((outcome) => outcome === 'help').length
-  if (used >= (puzzle.helps?.length ?? 0)) {
+  if (used >= (puzzle.helps?.length ?? 0) || !isHelpUnlocked(state, puzzle)) {
     return state
   }
   return applyOutcome(state, 'help', '')

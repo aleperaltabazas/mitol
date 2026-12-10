@@ -30,4 +30,21 @@ describe('HelpBar', () => {
     )
     expect(container).toBeEmptyDOMElement()
   })
+
+  it('shows the request as locked until the unlock hint, and does not fire it', () => {
+    const onRequest = vi.fn()
+    render(
+      <HelpBar total={3} used={0} canRequest lockedUntilHint={3} onRequest={onRequest} onView={vi.fn()} />,
+    )
+    const button = screen.getByRole('button', { name: /^ver una imagen$/i })
+    expect(button).toBeDisabled()
+    fireEvent.click(button)
+    expect(onRequest).not.toHaveBeenCalled()
+  })
+
+  it('still lets the player view images already requested, even if the bar is locked', () => {
+    render(<HelpBar total={3} used={1} canRequest lockedUntilHint={3} onRequest={vi.fn()} onView={vi.fn()} />)
+    expect(screen.getByRole('button', { name: /ver imágenes/i })).toBeEnabled()
+  })
 })
+

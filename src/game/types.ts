@@ -18,6 +18,8 @@ export interface Puzzle {
   difficulty: Difficulty
   imageUrl?: string
   helps?: PuzzleHelp[]
+  // Optional: image help stays locked until this hint (1-5) is revealed
+  helpUnlockHint?: number
 }
 
 export type GameMode = 'progressive' | 'unlimited'

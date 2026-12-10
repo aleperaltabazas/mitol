@@ -118,6 +118,8 @@ export function Game({ puzzle, mode, puzzleNumber }: GameProps) {
       : unlimitedShareText(state, puzzleNumber, puzzle.hints[0], window.location.href)
 
   const attemptsUsed = state.mode === 'progressive' ? state.outcomes.length : 0
+  const helpLocked =
+    state.mode === 'progressive' && !getEngine('progressive').isHelpUnlocked(state, puzzle)
 
   return (
     <div className="game-layout">
@@ -145,6 +147,7 @@ export function Game({ puzzle, mode, puzzleNumber }: GameProps) {
               total={helps.length}
               used={helpsUsed}
               canRequest={!gameOver && helpsUsed < helps.length}
+              lockedUntilHint={helpLocked ? puzzle.helpUnlockHint : undefined}
               onRequest={handleHelp}
               onView={() => setHelpOpen(true)}
             />

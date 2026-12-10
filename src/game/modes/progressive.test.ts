@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Puzzle } from '../types'
-import { init, guess, skip, help } from './progressive'
+import { init, guess, skip, help, isHelpUnlocked } from './progressive'
 
 const puzzle: Puzzle = {
   id: 'atenea',
@@ -124,3 +124,42 @@ describe('progressive mode: image help', () => {
     expect(state.status).toBe('lost')
   })
 })
+
+describe('progressive mode: help unlock hint', () => {
+  const gated: Puzzle = {
+    ...puzzle,
+    helpUnlockHint: 3,
+    helps: [
+      {
+        image: 'https://example.org/a.jpg',
+        size: { w: 100, h: 100 },
+        crop: { x: 0, y: 0, w: 100, h: 100 },
+        caption: 'a',
+        credit: 'k',
+      },
+    ],
+  }
+
+  it('is locked while the revealed hint is before the unlock hint', () => {
+    expect(isHelpUnlocked(init(gated), gated)).toBe(false)
+    expect(help(init(gated), gated)).toEqual(init(gated))
+  })
+
+  it('unlocks once the unlock hint is revealed (hint 3 after two outcomes)', () => {
+    let state = init(gated)
+    state = skip(state, gated)
+    expect(isHelpUnlocked(state, gated)).toBe(false)
+    state = skip(state, gated)
+    expect(isHelpUnlocked(state, gated)).toBe(true)
+    expect(help(state, gated).outcomes).toEqual(['skip', 'skip', 'help'])
+  })
+
+  it('is available from the start when no unlock hint is set', () => {
+    expect(isHelpUnlocked(init(helpPuzzleFixture()), helpPuzzleFixture())).toBe(true)
+  })
+})
+
+function helpPuzzleFixture(): Puzzle {
+  return { ...puzzle, helps: [{ image: 'a', size: { w: 1, h: 1 }, crop: { x: 0, y: 0, w: 1, h: 1 }, caption: 'a', credit: 'k' }] }
+}
+

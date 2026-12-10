@@ -220,6 +220,16 @@ describe('Game', () => {
       expect(screen.queryByRole('button', { name: /mostrar otra/i })).not.toBeInTheDocument()
     })
 
+    it('locks the image request until the configured hint is revealed', () => {
+      render(<Game puzzle={{ ...helpPuzzle, helpUnlockHint: 3 }} mode="progressive" puzzleNumber={1} />)
+      expect(screen.getByRole('button', { name: /^ver una imagen$/i })).toBeDisabled()
+
+      fireEvent.click(screen.getByRole('button', { name: /saltear/i }))
+      fireEvent.click(screen.getByRole('button', { name: /saltear/i }))
+
+      expect(screen.getByRole('button', { name: /^ver una imagen$/i })).toBeEnabled()
+    })
+
     it('shows no help bar when the puzzle has no helps', () => {
       render(<Game puzzle={puzzle} mode="progressive" puzzleNumber={1} />)
       expect(screen.queryByRole('button', { name: /ver una imagen/i })).not.toBeInTheDocument()

@@ -425,6 +425,13 @@
 .help-modal button:not(.modal-close):hover:not(:disabled) {
   background: var(--parchment-dark);
 }
+.help-bar button:disabled {
+  border-color: var(--border);
+  color: var(--ink-soft);
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: transparent;
+}
 .help-bar button:active,
 .help-modal button:not(.modal-close):active:not(:disabled) {
   transform: translateY(1px);

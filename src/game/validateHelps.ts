@@ -52,3 +52,11 @@ export function helpsErrors(id: string, helps: unknown): string[] {
   })
   return errors
 }
+
+export function helpUnlockErrors(id: string, value: unknown): string[] {
+  if (value === undefined) return []
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 1 || value > 5) {
+    return [`${id}: "helpUnlockHint", si está presente, debe ser un entero entre 1 y 5`]
+  }
+  return []
+}

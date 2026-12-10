@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { helpsErrors } from './validateHelps'
+import { helpsErrors, helpUnlockErrors } from './validateHelps'
 
 const valid = {
   image: 'https://commons.wikimedia.org/wiki/Special:FilePath/X.jpg?width=800',
@@ -73,3 +73,19 @@ describe('helpsErrors', () => {
     expect(errors).toEqual(['p: helps[1].credit debe ser un string no vacío'])
   })
 })
+
+describe('helpUnlockErrors', () => {
+  it('accepts no value, or a hint number from 1 to 5', () => {
+    expect(helpUnlockErrors('p', undefined)).toEqual([])
+    expect(helpUnlockErrors('p', 1)).toEqual([])
+    expect(helpUnlockErrors('p', 5)).toEqual([])
+  })
+
+  it('rejects anything else', () => {
+    expect(helpUnlockErrors('p', 0)).toHaveLength(1)
+    expect(helpUnlockErrors('p', 6)).toHaveLength(1)
+    expect(helpUnlockErrors('p', 2.5)).toHaveLength(1)
+    expect(helpUnlockErrors('p', '3')).toHaveLength(1)
+  })
+})
+

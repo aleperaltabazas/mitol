@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import JSON5 from 'json5'
-import { helpsErrors } from '../src/game/validateHelps'
+import { helpUnlockErrors, helpsErrors } from '../src/game/validateHelps'
 import type { Puzzle } from '../src/game/types'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -53,6 +53,7 @@ function validatePuzzleShape(id: string, data: unknown): string[] {
     errors.push(`${id}: "imageUrl", si está presente, debe ser un string no vacío`)
   }
   errors.push(...helpsErrors(id, (data as { helps?: unknown }).helps))
+  errors.push(...helpUnlockErrors(id, (data as { helpUnlockHint?: unknown }).helpUnlockHint))
   return errors
 }
 

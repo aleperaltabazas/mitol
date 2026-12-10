@@ -11,7 +11,7 @@ export function HelpImage({ help }: { help: PuzzleHelp }) {
       </div>
       <figcaption>
         {help.caption}
-        <small className="help-credit">{help.credit}</small>
+        {help.credit && <small className="help-credit">{help.credit}</small>}
       </figcaption>
     </figure>
   )

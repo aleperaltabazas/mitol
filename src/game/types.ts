@@ -7,7 +7,7 @@ export interface PuzzleHelp {
   // Visible window, in pixels of `size`: (x, y) is its top-left corner
   crop: { x: number; y: number; w: number; h: number }
   caption?: string
-  credit: string
+  credit?: string
 }
 
 export interface Puzzle {

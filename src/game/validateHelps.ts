@@ -46,8 +46,8 @@ export function helpsErrors(id: string, helps: unknown): string[] {
     if (caption !== undefined && !isNonEmptyString(caption)) {
       errors.push(`${where}.caption, si está presente, debe ser un string no vacío`)
     }
-    if (!isNonEmptyString(credit)) {
-      errors.push(`${where}.credit debe ser un string no vacío`)
+    if (credit !== undefined && !isNonEmptyString(credit)) {
+      errors.push(`${where}.credit, si está presente, debe ser un string no vacío`)
     }
   })
   return errors

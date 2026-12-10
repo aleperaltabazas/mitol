@@ -29,9 +29,14 @@ describe('helpsErrors', () => {
     ])
   })
 
-  it('requires a non-empty credit', () => {
+  it('accepts a help without credit', () => {
+    const { credit: _credit, ...noCredit } = valid
+    expect(helpsErrors('p', [noCredit])).toEqual([])
+  })
+
+  it('rejects an empty credit when present', () => {
     expect(helpsErrors('p', [{ ...valid, credit: ' ' }])).toEqual([
-      'p: helps[0].credit debe ser un string no vacío',
+      'p: helps[0].credit, si está presente, debe ser un string no vacío',
     ])
   })
 
@@ -70,7 +75,7 @@ describe('helpsErrors', () => {
 
   it('reports the index of the faulty help', () => {
     const errors = helpsErrors('p', [valid, { ...valid, credit: '' }])
-    expect(errors).toEqual(['p: helps[1].credit debe ser un string no vacío'])
+    expect(errors).toEqual(['p: helps[1].credit, si está presente, debe ser un string no vacío'])
   })
 })
 
